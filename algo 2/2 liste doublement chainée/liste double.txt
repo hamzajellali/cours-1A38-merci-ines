@@ -1,0 +1,32 @@
+ex2:
+enregistrement= Etudiant
+    nom [20] 
+    prenom [20]
+    moyenne :reel
+fin enregistrement
+    suivant : Etudiant
+    precedent : Etudiant
+procédure Inserer_Etudiant(L, nom, prenom, moyenne)
+debut
+    nouveau_etudiant <- nouvel Etudiant(nom, prenom, moyenne)
+    si( L = NULL )ou (L.moyenne < moyenne) alors
+        nouveau_etudiant.suivant <- L
+        si( L ≠ NULL )alors
+            L.precedent <- nouveau_etudiant
+        L <- nouveau_etudiant
+    sinon
+        courant <- L
+        si (*courant.suivant ≠ NULL )et (*courant.suivant.moyenne ≥ moyenne)
+            courant <- courant.suivant
+        nouveau_etudiant.suivant <- courant.suivant
+        *courant.suivant.precedent <- nouveau_etudiant
+        nouveau_etudiant.precedent <- courant
+        *courant.suivant <- nouveau_etudiant
+fin si 
+fin si 
+fin
+procédure Afficher_Etudiants_Moyenne(L)
+    courant <- L
+   si( courant ≠ NULL) et( *courant.moyenne ≥ 10)
+        écrire(*courant.nom, *courant.prenom, *courant.moyenne)
+        courant <- *courant.suivant

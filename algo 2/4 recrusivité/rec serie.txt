@@ -1,0 +1,78 @@
+exercice 4:
+fonction Dichotomique(T, m, debut, fin)
+debut
+    si (debut > fin) alors
+        Dichotomique<- Faux
+    milieu <- (debut + fin) div 2
+    si (T[milieu] = m) alors
+       Dichotomique1<- Vrai
+    sinon
+		 si( T[milieu] < m) alors
+        		 Dichotomique(T, m, milieu + 1, fin)
+ 		   sinon
+         		Dichotomique(T, m, debut, milieu - 1)
+		fin si
+	fin si
+fin
+exercice 5:
+1/
+procédure Recurs_Affiche(L)
+debut
+    si( L = NULL) alors
+	ecrire(" ")
+    sinon
+      
+     Recurs_Affiche(*L.valeur)
+    L<-(*L.suivant)
+	fin si 
+fin 
+2/fonction Recurs_max(L)
+    si( L = NULL )alors
+        ecrire("liste vide")
+    sinon Recurs_max(L.valeur, Recurs_max(L.suivant))
+3/fontion recherche(t:tableau,l:entier,n:entier):booleen
+Debut
+si(t[n]=l)alors
+	recherche <- vrai
+sinon si(n=1)alors
+	recherche <- faux
+sinon
+	recherche <- recherche(t,l,n-1)
+finsi
+Fin.
+4/fonction récursive Somme(n:entier):entier
+Debut
+si(n=1)alors
+	Somme<-1
+sinon
+	Somme<- n + Somme(n-1)
+finsi
+Fin
+5/fonction taille(L:LS):entier
+Debut
+si(L=NULL)alors
+	taille<-0
+sinon
+	taille <- 1 + taille(L->suivant)
+finsi
+Fin.
+exercice 6:
+1/fonction Premiere_Occurrence(L, valeur)
+debut
+    si (L = NULL )alors
+         Premiere_Occurrence<-NULL
+    sinon
+si (*L.valeur = valeur) alors
+   Premiere_Occurrence<- L
+sino,
+    Premiere_Occurrence<-Premiere_Occurrence(L.suivant, valeur)
+fin si 
+fin si
+fin
+2/fonction Recherche_Triee(L, valeur)
+    si (L = NULL )ou (*L.valeur > valeur) alors
+         Recherche_Triee<-NULL
+    si (*L.valeur = valeur) alors
+      Recherche_Triee<- L
+   finsi 
+fin
